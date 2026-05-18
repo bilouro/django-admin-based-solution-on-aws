@@ -1,0 +1,7 @@
+<h1>Apartamentos</h1>
+{% for object in objects %}
+    {% for key, value in object.items %}
+        <p>{{ key }}: {{ value }}</p>
+    {% endfor %}<br/>
+    <br/>
+{% endfor %}

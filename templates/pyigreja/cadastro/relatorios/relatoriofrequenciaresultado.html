@@ -1,0 +1,224 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="/static/admin/css/widgets.css" media="all">
+
+<script type="text/javascript" src="/admin/jsi18n/"></script>
+<script type="text/javascript" src="/static/admin/js/core.js"></script>
+<script type="text/javascript" src="/static/admin/js/admin/RelatedObjectLookups.js"></script>
+<script type="text/javascript" src="/static/admin/js/jquery.js"></script>
+<script type="text/javascript" src="/static/admin/js/jquery.init.js"></script>
+<script type="text/javascript" src="/static/admin/js/actions.js"></script>
+
+<link rel="stylesheet" type="text/css" href="/static/admin/css/forms.css" />
+<!--[if lte IE 7]><link rel="stylesheet" type="text/css" href="/static/admin/css/ie.css" /><![endif]-->
+<script type="text/javascript">window.__admin_media_prefix__ = "/static/admin/";</script>
+
+{{ form.media }}
+{% endblock %}
+
+
+{% block content %}
+<div id="content" class="colM">
+<h1>Relatório de Frequência</h1>
+<div id="content-main">
+
+{% if imprime_filtro %}
+<h2>Filtro</h2>
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Filtro</th>
+        <th scope="col">Seleção</th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr class="row1">
+            <td width="150px">Classes</td>
+            <td width="60%">{{ filtro.classes }}</td>
+        </tr>
+        <tr class="row2">
+            <td width="150px%">Ano</td>
+            <td width="60%">{{ filtro.ano }}</td>
+        </tr>
+        <tr class="row1">
+            <td width="150px">Mês inicial</td>
+            <td width="60%">{{ filtro.mes_inicial }}</td>
+        </tr>
+        <tr class="row2">
+            <td width="150px">Mês final</td>
+            <td width="60%">{{ filtro.mes_final }}</td>
+        </tr>
+    </tbody>
+    </table>
+
+
+{% endif %}
+
+<h2>Resultado</h2>
+
+<div class="module filtered" id="changelist">
+<br/>
+    {% for grupo, resumo in object_list.items %}
+
+    <h2>{{ grupo.nome }}</h2>
+    <br/>
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Detalhes</th>
+        <th scope="col">Valor</th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr class="row1">
+            <td width="60%">Quantidade de aulas</td>
+            <td width="100px">{{ resumo.0 }}</td>
+        </tr>
+        <tr class="row2">
+            <td width="60%">Quantidade de matriculados</td>
+            <td width="100px">{{ resumo.1 }}</td>
+        </tr>
+        <tr class="row1">
+            <td width="60%">Presencas esperadas</td>
+            <td width="100px">{{ resumo.5 }}</td>
+        </tr>
+        <tr class="row2">
+            <td width="60%">Presencas efetivas</td>
+            <td width="100px">{{ resumo.6 }}</td>
+        </tr>
+        <tr class="row1">
+            <td width="60%">Frequência</td>
+            <td width="100px">{{ resumo.7 }}%</td>
+        </tr>
+        <tr class="row2">
+            <td width="60%">Visitantes membros</td>
+            <td width="100px">{{ resumo.2 }}</td>
+        </tr>
+        <tr class="row1">
+            <td width="60%">Visitantes não membros</td>
+            <td width="100px">{{ resumo.3 }}</td>
+        </tr>
+    </tbody>
+    </table>
+
+<br/>
+
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Matriculado</th>
+        <th scope="col">Entrada no Grupo</th>
+        <th scope="col">Saída do Grupo</th>
+        <th scope="col">Presenças</th>
+        <th scope="col">%</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for participante, presencas, frequencia in resumo.4 %}
+        <tr class="{% cycle "row1" "row2" %}">
+            <td width="40%">{{ participante }}</td>
+            <td width="16%">{{ participante.data_entrada }}</td>
+            <td width="16%">{{ participante.data_saida|default_if_none:"-" }}</td>
+            <td width="100px">{{ presencas|default_if_none:"-" }}</td>
+            <td width="100px">{{ frequencia|default_if_none:"-" }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+<br/>
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Diário Data</th>
+        <th scope="col">Pauta</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for diario in resumo.10 %}
+        <tr class="{% cycle "row1" "row2" %}">
+            <td width="200px">{{ diario.data }}</td>
+            <td width="80%">{{ diario.pauta }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+<br/>
+    <table id="result_list">
+    <thead>
+    <tr >
+            {% for valor in resumo.11 %}
+                <th scope="col">{{ valor }}</th>
+            {% endfor %}
+    </tr>
+    </thead>
+    <tbody>
+        {% for resumo_presenca in resumo.12 %}
+            <tr>
+            {% for valor in resumo_presenca %}
+                {% if forloop.first %}
+                    <td scope="col">{{ valor }}</td>
+                {% else %}
+                    <td scope="col" style="text-align: center">{{ valor }}</td>
+                {% endif %}
+            {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+<br/>
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Membros Visitantes</th>
+        <th scope="col">Situação</th>
+        <th scope="col">Data</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for presenca in resumo.8 %}
+        <tr class="{% cycle "row1" "row2" %}">
+            <td width="60%">{{ presenca.visitante.nome }}</td>
+            <td width="100px">{{ presenca.visitante.get_situacao_display }}</td>
+            <td width="200px">{{ presenca.diario.data }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+<br/>
+    <table id="result_list">
+    <thead>
+    <tr >
+        <th scope="col">Visitantes não membros</th>
+        <th scope="col">Situação</th>
+        <th scope="col">Data</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for presenca in resumo.9 %}
+        <tr class="{% cycle "row1" "row2" %}">
+            <td width="60%">{{ presenca.visitante.nome }}</td>
+            <td width="100px">{{ presenca.visitante.get_situacao_display }}</td>
+            <td width="200px">{{ presenca.diario.data }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+
+<br/>
+<br/>
+<br/>
+
+{% endfor %}
+
+</div>
+
+<small>Emitido em {{now}}h.</small>
+</div>
+</div>
+
+{% endblock %}
+

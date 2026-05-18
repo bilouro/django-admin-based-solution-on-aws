@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+#header { background: #333940; }
+#branding #site-name, #branding #site-name a:link, #branding #site-name a:visited { color: #fff; }
+.module h2, .module caption, .inline-group h2 { background: #ccc; color: #333940; }
+a.section:link, a.section:visited { color: #666; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

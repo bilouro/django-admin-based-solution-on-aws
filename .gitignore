@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Local DBs and media
+db.sqlite3
+db.*.sqlite3
+media/
+staticfiles/
+
+# Secrets and env files
+.env
+.env.*
+*.pem
+backup-local/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test/coverage artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
+
+# Logs
+*.log

@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly RDS backup timer (Sundays 05:00 UTC = 02:00 BRT)
+
+[Timer]
+OnCalendar=Sun 05:00 UTC
+Persistent=true
+Unit=app-backup.service
+
+[Install]
+WantedBy=timers.target

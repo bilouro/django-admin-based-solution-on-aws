@@ -1,0 +1,20 @@
+[Unit]
+Description=pyigreja Django (gunicorn)
+Requires=pyigreja.socket
+After=network.target pyigreja.socket
+
+[Service]
+EnvironmentFile=/etc/pyigreja.env
+Type=simple
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/django-app-legacy
+Environment=PATH=/home/ubuntu/venv/bin:/usr/bin:/bin
+ExecStart=/home/ubuntu/venv/bin/gunicorn --bind unix:/run/pyigreja.sock --workers 2 --timeout 60 --access-logfile - --error-logfile - pyigreja.wsgi:application
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

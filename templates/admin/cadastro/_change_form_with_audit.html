@@ -1,0 +1,12 @@
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+    {{ block.super }}
+    {% if audit_url %}
+    <li>
+        <a href="{{ audit_url }}" class="historylink">
+            Auditoria Completa
+        </a>
+    </li>
+    {% endif %}
+{% endblock %}

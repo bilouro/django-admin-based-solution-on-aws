@@ -1,0 +1,11 @@
+[Unit]
+Description=pyigreja gunicorn socket
+
+[Socket]
+ListenStream=/run/pyigreja.sock
+SocketUser=ubuntu
+SocketGroup=www-data
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

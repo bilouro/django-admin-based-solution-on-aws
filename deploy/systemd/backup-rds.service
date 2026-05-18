@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup RDS pyigreja -> S3 app-db-backups
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/bin/backup-rds.sh
+StandardOutput=journal
+StandardError=journal

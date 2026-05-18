@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <title>Pronto! Visitante salvo!</title>
+    <script src="//cdn.jsdelivr.net/webjars/jquery/1.11.1/jquery.js"></script>
+    <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:300,400,700">
+
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/webjars/jquery-mobile/1.4.2/jquery.mobile.min.css">
+    <script src="//cdn.jsdelivr.net/webjars/jquery-mobile/1.4.2/jquery.mobile.min.js"></script>
+
+    <META Http-Equiv="Cache-Control" Content="no-cache">
+    <META Http-Equiv="Pragma" Content="no-cache">
+    <META Http-Equiv="Expires" Content="Thu, 01 Dec 1994 16:00:00 GMT">
+    <meta name="robots" content="NONE,NOARCHIVE" />
+
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+  </head>
+  <body>
+
+  <div style="padding: 15px">
+      <h1>O(a) {{ visitante.nome }} agora faz parte da nossa história!</h1>
+      <h1>Seja bem vindo(a) {{ visitante.nome }}!!</h1>
+      <br/>
+      <form action="{% url "incluirvisitante" %}" method="get">
+        <input type="submit" value="Mais Um, Mais Um!">
+      </form>
+  </div>
+  </body>
+</html>

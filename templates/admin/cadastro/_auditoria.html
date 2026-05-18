@@ -1,0 +1,67 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+.audit-table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+.audit-table th, .audit-table td { padding: 6px 10px; border-bottom: 1px solid var(--hairline-color); text-align: left; vertical-align: top; }
+.audit-table th { background: var(--header-bg, #333940); color: #fff; }
+.audit-table tr:hover td { background: var(--row-hover-bg, rgba(0,0,0,0.04)); }
+.audit-pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.8em; font-weight: bold; }
+.audit-pill.added { background: #5cb85c; color: white; }
+.audit-pill.changed { background: #f0ad4e; color: white; }
+.audit-pill.deleted { background: #d9534f; color: white; }
+.audit-meta { color: #888; font-size: 0.85em; }
+.audit-summary { font-family: monospace; font-size: 0.9em; white-space: pre-wrap; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+&rsaquo; <a href="{% url 'admin:cadastro_'|add:opts.model_name|add:'_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+&rsaquo; <a href="{{ back_url }}">{{ object }}</a>
+&rsaquo; Auditoria
+</div>
+{% endblock %}
+
+{% block content %}
+<p class="audit-meta">{{ total }} evento{{ total|pluralize }} registrado{{ total|pluralize }} para este registro, ordenados do mais recente ao mais antigo. Inclui mudanças no registro principal e em <strong>todos os modelos filhos</strong> (inlines), <strong>incluindo registros que foram deletados</strong>.</p>
+
+{% if timeline %}
+<table class="audit-table">
+    <thead>
+        <tr>
+            <th>Data/Hora</th>
+            <th>Tipo</th>
+            <th>Modelo</th>
+            <th>Detalhes</th>
+            <th>Usuário</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ev in timeline %}
+        <tr>
+            <td class="audit-meta">{{ ev.date|date:"d/m/Y H:i:s" }}</td>
+            <td><span class="audit-pill {{ ev.type_css }}">{{ ev.type_label }}</span></td>
+            <td>
+                <strong>{{ ev.model }}</strong>
+                {% if ev.record_label %}<br><span class="audit-meta">{{ ev.record_label }}</span>{% endif %}
+            </td>
+            <td class="audit-summary">{{ ev.summary }}</td>
+            <td class="audit-meta">{{ ev.user|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Nenhum evento de auditoria registrado.</p>
+{% endif %}
+
+<p style="margin-top: 1.5em;">
+    <a href="{{ back_url }}" class="button">← Voltar para edição</a>
+</p>
+{% endblock %}
